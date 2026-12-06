@@ -1,0 +1,14 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        # Inlined at build time. Set these in a .env file next to this compose file.
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+        NEXT_PUBLIC_SHOPEE_STORE_URL: ${NEXT_PUBLIC_SHOPEE_STORE_URL:-https://shopee.co.th/}
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+    image: fashion-showcase:latest
+    container_name: fashion-showcase
+    ports:
+      - "${PORT:-3000}:3000"
+    restart: unless-stopped
